@@ -7,3 +7,7 @@ export type Room = {
 export type RoomResponse = {
   data: Room[];
 };
+
+export type RoomDetailResponse = {
+  data: Room;
+};
