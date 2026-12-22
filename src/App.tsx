@@ -1,12 +1,26 @@
+import { Route, Routes } from "react-router";
+import { Sidebar } from "./components/Sidebar/Sidebar";
+import { Navigation } from "./components/Navigation/Navigation";
+import { HomePage } from "./pages/HomePage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { RoomsPage } from "./pages/RoomsPage";
+import styles from "./App.module.css";
 
 function App() {
   return (
-    <>
-      <h1>Booking System API</h1>
-      <p>Manage rooms and reservations.</p>
-      <RoomsPage />
-    </>
+    <div className={styles.shell}>
+      <Sidebar />
+      <div className={styles.content}>
+        <Navigation />
+        <main className={styles.main}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/rooms" element={<RoomsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+      </div>
+    </div>
   );
 }
 
