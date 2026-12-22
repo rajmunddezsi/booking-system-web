@@ -1,0 +1,78 @@
+/* ---------- Tones ---------- */
+.toneBlue {
+  --tone: var(--gradient-blue);
+  --tone-text: #fff;
+}
+.tonePurple {
+  --tone: var(--gradient-purple);
+  --tone-text: #fff;
+}
+.toneGreen {
+  --tone: var(--gradient-green);
+  --tone-text: #fff;
+}
+.toneYellow {
+  --tone: var(--gradient-yellow);
+  --tone-text: #3f3200;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius);
+  color: var(--tone-text);
+  background: var(--tone);
+  box-shadow: var(--shadow-tile);
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--tone-text) 35%, transparent);
+  background: color-mix(in srgb, #fff 20%, transparent);
+}
+
+.statBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.statLabel {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.statValue {
+  overflow: hidden;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 400px) {
+  .statValue {
+    font-size: 1.25rem;
+  }
+}

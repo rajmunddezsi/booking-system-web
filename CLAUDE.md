@@ -38,17 +38,21 @@ src/
 │   ├── BackLink/         # pill link with a back arrow (props: to, children)
 │   ├── Icon/Icon.tsx     # hand-written inline SVG icons (BaseIcon wrapper)
 │   ├── Navigation/       # top bar: pill nav links + today's date
+│   ├── PageHeader/       # page title + optional subtitle + optional aside element
 │   ├── Sidebar/          # left icon nav (hidden ≤ 768px)
 │   └── StatusMessage/    # loading / error / empty state box (prop: variant)
 ├── features/
 │   └── rooms/
 │       ├── rooms.api.ts    # fetch functions for the rooms API
 │       ├── rooms.types.ts  # Room + API response types
-│       ├── hooks/useRoom.ts  # load one room: { room, isLoading, error }
-│       └── components/       # room-specific UI: RoomHeader, RoomStats, RoomSeats
+│       ├── rooms.utils.ts  # pure helpers, e.g. getCapacityStats(rooms)
+│       ├── hooks/          # useRooms (list), useRoom (one room)
+│       └── components/     # room-specific UI:
+│                           #   list:   RoomsSummary, RoomsTable (+ RoomsTableRow)
+│                           #   detail: RoomHeader, RoomStats, RoomSeats
 └── pages/                # route-level components, one CSS module each
     ├── HomePage.tsx, NotFoundPage.tsx  # share pages.module.css
-    ├── RoomsPage.tsx                   # list of rooms (+ stats, table)
+    ├── RoomsPage.tsx                   # list of rooms, composes room components
     └── RoomsDetailPage.tsx             # single room view, composes room components
 ```
 

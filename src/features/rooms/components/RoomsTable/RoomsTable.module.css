@@ -1,0 +1,280 @@
+/* ---------- Tones ---------- */
+.toneBlue {
+  --tone: var(--gradient-blue);
+  --tone-text: #fff;
+}
+.tonePurple {
+  --tone: var(--gradient-purple);
+  --tone-text: #fff;
+}
+.toneGreen {
+  --tone: var(--gradient-green);
+  --tone-text: #fff;
+}
+.toneYellow {
+  --tone: var(--gradient-yellow);
+  --tone-text: #3f3200;
+}
+
+/* ---------- Table: every row is a tile ---------- */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.625rem;
+  margin-block: -0.625rem;
+  font-size: 0.9375rem;
+}
+
+.table th {
+  padding: 0 1.25rem 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text);
+}
+
+.table td {
+  padding: 0.875rem 1.25rem;
+  vertical-align: middle;
+  color: var(--text-h);
+  background: var(--tile);
+  border-block: 1px solid var(--border-light);
+  transition: background-color 0.15s ease;
+}
+
+.table td:first-child {
+  border-left: 1px solid var(--border-light);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.table td:last-child {
+  border-right: 1px solid var(--border-light);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.table tbody tr {
+  position: relative;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 2px rgba(17, 19, 24, 0.04));
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.table tbody tr:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 6px 12px rgba(17, 19, 24, 0.08));
+}
+
+.table tbody tr:hover td {
+  background: var(--tile-hover);
+}
+
+.table tbody tr:hover .roomName {
+  color: var(--blue-strong);
+}
+
+.table .share {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Cells ---------- */
+.room {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tone-text);
+  background: var(--tone);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.roomText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.roomName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* Stretch the link over the whole row so every row is clickable */
+.roomName::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+}
+
+.roomName:focus-visible {
+  outline: none;
+}
+
+.roomName:focus-visible::after {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.roomId {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.capacity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 220px;
+}
+
+.track {
+  flex: 1;
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--panel) 0 6px,
+    color-mix(in srgb, var(--border) 70%, var(--panel)) 6px 8px
+  );
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-blue);
+  box-shadow: var(--shadow-blue);
+}
+
+.capacityValue {
+  flex-shrink: 0;
+  min-width: 5.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue-strong);
+  background: var(--blue-soft);
+}
+
+.chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Tablet / mobile: rows become cards ---------- */
+@media (max-width: 760px) {
+  .table {
+    margin-block: 0;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table tbody tr {
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    background: var(--tile);
+  }
+
+  .table td,
+  .table td:first-child,
+  .table td:last-child,
+  .table .share {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0;
+    text-align: right;
+  }
+
+  .table td:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table td:first-child {
+    padding-block: 1rem;
+  }
+
+  .table td:first-child::before {
+    display: none;
+  }
+
+  .table td:first-child .room {
+    text-align: left;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .capacity {
+    flex: 1;
+    min-width: 0;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 400px) {
+  .capacityValue {
+    min-width: 0;
+  }
+}
