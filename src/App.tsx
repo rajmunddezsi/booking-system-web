@@ -1,4 +1,3 @@
-import "./App.css";
 import { RoomsPage } from "./features/rooms/RoomsPage";
 
 function App() {
