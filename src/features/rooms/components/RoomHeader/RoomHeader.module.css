@@ -1,0 +1,41 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  min-width: 0;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(56px, 8vw, 72px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 600;
+  color: #fff;
+  background: var(--gradient-blue);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    var(--shadow-blue);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.title {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  letter-spacing: -0.035em;
+}
+
+.roomId {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--text);
+}
