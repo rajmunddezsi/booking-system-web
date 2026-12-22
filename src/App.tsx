@@ -4,6 +4,7 @@ import { Navigation } from "./components/Navigation/Navigation";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { RoomsPage } from "./pages/RoomsPage";
+import { RoomsDetailPage } from "./pages/RoomsDetailPage";
 import styles from "./App.module.css";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/rooms" element={<RoomsPage />} />
+            <Route path="/rooms/:roomId" element={<RoomsDetailPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
