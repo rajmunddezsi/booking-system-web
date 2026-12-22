@@ -34,22 +34,29 @@ src/
 ├── main.tsx              # entry: BrowserRouter + global index.css import
 ├── App.tsx               # app shell (Sidebar + Navigation + <main>) and all routes
 ├── index.css             # design tokens (CSS variables) + base element styles
-├── components/
+├── components/           # shared, feature-agnostic UI
+│   ├── BackLink/         # pill link with a back arrow (props: to, children)
 │   ├── Icon/Icon.tsx     # hand-written inline SVG icons (BaseIcon wrapper)
 │   ├── Navigation/       # top bar: pill nav links + today's date
-│   └── Sidebar/          # left icon nav (hidden ≤ 768px)
+│   ├── Sidebar/          # left icon nav (hidden ≤ 768px)
+│   └── StatusMessage/    # loading / error / empty state box (prop: variant)
 ├── features/
 │   └── rooms/
 │       ├── rooms.api.ts    # fetch functions for the rooms API
-│       └── rooms.types.ts  # Room + API response types
+│       ├── rooms.types.ts  # Room + API response types
+│       ├── hooks/useRoom.ts  # load one room: { room, isLoading, error }
+│       └── components/       # room-specific UI: RoomHeader, RoomStats, RoomSeats
 └── pages/                # route-level components, one CSS module each
     ├── HomePage.tsx, NotFoundPage.tsx  # share pages.module.css
     ├── RoomsPage.tsx                   # list of rooms (+ stats, table)
-    └── RoomsDetailPage.tsx             # single room view
+    └── RoomsDetailPage.tsx             # single room view, composes room components
 ```
 
-- **features/** holds domain logic (API calls and types) per feature. **pages/**
-  holds the route components. **components/** holds shared UI.
+- **features/** holds everything specific to one domain: API calls, types,
+  data hooks (`hooks/`) and domain UI (`components/`). **components/** holds
+  shared UI that knows nothing about a feature. **pages/** holds thin route
+  components that read params and compose feature components.
+- Every component lives in its own folder, `Name/Name.tsx` plus `Name.module.css`.
 
 ## Routes
 
@@ -89,7 +96,10 @@ A missing room returns 404 with `code: "ROOM_NOT_FOUND"`.
   - In `useEffect`, create an `AbortController` and run an inner `async loadData()`.
   - Check `controller.signal.aborted` before every `setState`.
   - Use `finally` to clear `isLoading`, and `return () => controller.abort()` for cleanup.
-  - Render in order: error → loading → empty → data.
+  - Render in order: error → loading → empty → data, using `StatusMessage` for
+    the first three.
+  - Put this logic in a feature hook (`features/<name>/hooks/useX.ts`, e.g.
+    `useRoom`) that returns `{ data, isLoading, error }`, not in the page.
 - When the URL param changes, reset state by keying the component: the page
   reads `useParams` and renders `<Inner key={id} />`. Do not call `setState`
   synchronously inside effects (the `react-hooks` lint rule forbids it).
