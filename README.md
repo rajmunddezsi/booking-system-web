@@ -29,8 +29,8 @@ Express, and TypeScript.
 ## Roadmap
 
 - [x] Project initialization
-- [ ] Room listing
-- [ ] Room details
+- [x] Room listing
+- [x] Room details
 - [ ] Room creation, editing and deletion
 - [ ] Booking management
 - [ ] Form validation
