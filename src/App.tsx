@@ -1,4 +1,4 @@
-import { RoomsPage } from "./features/rooms/RoomsPage";
+import { RoomsPage } from "./pages/RoomsPage";
 
 function App() {
   return (

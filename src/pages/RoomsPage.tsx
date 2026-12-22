@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { Room } from "./rooms.types";
-import { getRooms } from "./rooms.api";
+import type { Room } from "../features/rooms/rooms.types";
+import { getRooms } from "../features/rooms/rooms.api";
 
 export function RoomsPage() {
   const [rooms, setRooms] = useState<Room[]>([]);
