@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import type { Room } from "../features/rooms/rooms.types";
 import { getRooms } from "../features/rooms/rooms.api";
 import {
@@ -147,7 +148,12 @@ export function RoomsPage() {
                         {room.name.charAt(0).toUpperCase()}
                       </span>
                       <span className={styles.roomText}>
-                        <span className={styles.roomName}>{room.name}</span>
+                        <Link
+                          to={`/rooms/${encodeURIComponent(room.id)}`}
+                          className={styles.roomName}
+                        >
+                          {room.name}
+                        </Link>
                         <span className={styles.roomId}>ID · {room.id}</span>
                       </span>
                     </span>
